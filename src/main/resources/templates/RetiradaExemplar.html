@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirada de Exemplar</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Retirada de Exemplar</h2>
+        <form action="/confirmarRetirada" method="post">
+
+            <div class="form-group">
+                <label for="alunoId">Aluno:</label>
+                <select id="alunoId" name="alunoId" class="form-control" required>
+                    <option value="" disabled selected>Selecione o Aluno</option>
+                    <th:block th:each="aluno : ${alunos}">
+                        <option th:value="${aluno.id}" th:text="${aluno.nome}"></option>
+                    </th:block>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="exemplarCodigo">Exemplar:</label>
+                <select id="exemplarCodigo" name="exemplarCodigo" class="form-control" required>
+                    <option value="" disabled selected>Selecione o Exemplar</option>
+                    <th:block th:each="exemplar : ${exemplares}">
+                        <option th:value="${exemplar.codigo}" th:text="${exemplar.nome}"></option>
+                    </th:block>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quantidadeDias">Quantidade de Dias:</label>
+                <input type="number" id="quantidadeDias" name="quantidadeDias" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Confirmar Retirada</button>
+        </form>
+    </div>
+</body>
+</html>

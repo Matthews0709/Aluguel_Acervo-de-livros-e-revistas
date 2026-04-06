@@ -1,0 +1,111 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- Herança do Spring Boot -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.5</version> <!-- Versão mais recente do Spring Boot -->
+        <relativePath/> <!-- Procurar o parent no repositório -->
+    </parent>
+
+    <!-- Informações básicas do projeto -->
+    <groupId>com.fateczl.aluguel</groupId> <!-- Altere o groupId aqui para refletir o nome do seu projeto -->
+    <artifactId>aluguel-web</artifactId> <!-- Nome do seu projeto -->
+    <version>1.0-SNAPSHOT</version>
+    <name>aluguel-web</name>
+    <description>Aplicação para controle de aluguel de livros e revistas</description>
+    <packaging>jar</packaging> <!-- Mudar para JAR (Spring Boot usa JAR com servidor embutido) -->
+
+    <!-- Propriedades do projeto -->
+    <properties>
+        <java.version>21</java.version> <!-- Usar Java 21 -->
+    </properties>
+
+    <!-- Dependências do projeto -->
+    <dependencies>
+    <!-- Spring Boot Starter Web: Para aplicativos web com Spring -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!-- Thymeleaf para renderização de templates HTML -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-thymeleaf</artifactId>
+    </dependency>
+
+    <!-- Spring Boot Starter Data JPA para integração com o banco de dados -->
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-data-jpa</artifactId>
+    </dependency>
+
+    <!-- Conector JDBC do MySQL para comunicação com o banco de dados -->
+    <dependency>
+        <groupId>mysql</groupId>
+        <artifactId>mysql-connector-java</artifactId>
+        <version>8.0.26</version>
+    </dependency>
+
+    <!-- Hibernate Validator para validação de CPF -->
+    <dependency>
+        <groupId>org.hibernate.validator</groupId>
+        <artifactId>hibernate-validator</artifactId>
+        <version>9.0.1.Final</version>
+    </dependency>
+
+    <!-- Dependência para testes com JUnit -->
+    <dependency>
+        <groupId>org.junit.jupiter</groupId>
+        <artifactId>junit-jupiter-api</artifactId>
+        <version>5.7.2</version>
+        <scope>test</scope>
+    </dependency>
+
+    <!-- SLF4J para logging -->
+    <dependency>
+        <groupId>org.slf4j</groupId>
+        <artifactId>slf4j-api</artifactId>
+    </dependency>
+
+    <!-- Logback para gerenciamento de logs -->
+    <dependency>
+        <groupId>ch.qos.logback</groupId>
+        <artifactId>logback-classic</artifactId>
+    </dependency>
+
+    <dependency>
+    <groupId>org.projectlombok</groupId>
+    <artifactId>lombok</artifactId>
+    <scope>provided</scope> 
+</dependency>
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security</artifactId>
+</dependency>
+</dependencies>
+
+    <!-- Configuração do Build -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>21</source>
+                    <target>21</target>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

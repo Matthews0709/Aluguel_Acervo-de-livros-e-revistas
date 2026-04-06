@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Exemplar</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Cadastro de Exemplar</h2>
+        <form action="#" th:action="@{/exemplar/cadastrar}" th:object="${exemplar}" method="post">
+
+            <!-- Código do Exemplar -->
+            <div class="form-group">
+                <label for="codigo">Código:</label>
+                <input type="text" id="codigo" th:field="*{codigo}" class="form-control" required>
+            </div>
+
+            <!-- Nome do Exemplar -->
+            <div class="form-group">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" th:field="*{nome}" class="form-control" required>
+            </div>
+
+            <!-- Quantidade de Páginas -->
+            <div class="form-group">
+                <label for="paginas">Quantidade de Páginas:</label>
+                <input type="number" id="paginas" th:field="*{paginas}" class="form-control" required>
+            </div>
+
+            <!-- Tipo do Exemplar: Livro ou Revista -->
+            <div class="form-group">
+                <label for="tipo">Tipo:</label>
+                <select id="tipo" th:field="*{tipo}" class="form-control" required>
+                    <option value="livro" th:text="'Livro'">Livro</option>
+                    <option value="revista" th:text="'Revista'">Revista</option>
+                </select>
+            </div>
+
+            <!-- Campos específicos para Livro -->
+            <div class="livro-fields" th:if="${exemplar.tipo == 'livro'}">
+                <div class="form-group">
+                    <label for="isbn">ISBN:</label>
+                    <input type="text" id="isbn" th:field="*{isbn}" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="edicao">Edição:</label>
+                    <input type="number" id="edicao" th:field="*{edicao}" class="form-control" required>
+                </div>
+            </div>
+
+            <!-- Campos específicos para Revista -->
+            <div class="revista-fields" th:if="${exemplar.tipo == 'revista'}">
+                <div class="form-group">
+                    <label for="issn">ISSN:</label>
+                    <input type="text" id="issn" th:field="*{issn}" class="form-control" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Cadastrar</button>
+        </form>
+    </div>
+
+    <!-- Script para mostrar os campos específicos de Livro ou Revista -->
+    <script th:inline="javascript">
+        /*<![CDATA[*/
+        document.getElementById('tipo').addEventListener('change', function() {
+            var tipo = this.value;
+            if (tipo === 'livro') {
+                document.querySelector('.livro-fields').style.display = 'block';
+                document.querySelector('.revista-fields').style.display = 'none';
+            } else if (tipo === 'revista') {
+                document.querySelector('.livro-fields').style.display = 'none';
+                document.querySelector('.revista-fields').style.display = 'block';
+            } else {
+                document.querySelector('.livro-fields').style.display = 'none';
+                document.querySelector('.revista-fields').style.display = 'none';
+            }
+        });
+        /*]]>*/
+    </script>
+</body>
+</html>
